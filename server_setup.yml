@@ -1,0 +1,56 @@
+---
+- name: Automated Linux Server Setup
+  hosts: servers
+  become: yes
+
+
+  vars_files:
+    - vars.yml
+    - secrets.yml
+
+
+  tasks:
+
+
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+
+
+    - name: Install required packages
+      apt:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ packages }}"
+
+
+
+    - name: Create application user
+      user:
+        name: "{{ username }}"
+        state: present
+
+
+
+    - name: Create application directory
+      file:
+        path: "{{ app_directory }}"
+        state: directory
+        owner: "{{ username }}"
+        mode: '0755'
+
+
+
+    - name: Copy website
+      copy:
+        src: index.html
+        dest: /var/www/html/index.html
+
+
+
+    - name: Start nginx service
+      service:
+        name: nginx
+        state: started
+        enabled: yes

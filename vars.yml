@@ -1,0 +1,12 @@
+packages:
+  - nginx
+  - git
+  - tree
+  - unzip
+  - wget
+
+
+username: developer
+
+
+app_directory: /opt/myapp
